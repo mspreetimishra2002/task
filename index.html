@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOGO Offer</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    width: 360px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+  }
+
+  .heading::before,
+  .heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+    margin: 0 10px;
+  }
+
+  .heading span {
+    color: #ff007f;
+    font-weight: 600;
+  }
+
+  .option {
+    border: 1.8px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    min-height: 90px;
+    overflow: visible;
+  }
+
+  .option:hover {
+    transform: scale(1.03);
+  }
+
+  .option.selected {
+    border-color: #ff007f;
+    background-color: #fff6fa;
+    transform: scale(1.05);
+  }
+
+  .option input[type="radio"] {
+    accent-color: #ff007f;
+    margin-right: 8px;
+    transform: scale(1.1);
+  }
+
+  .discount {
+    background: #ff007f;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+
+  .price {
+    float: right;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+  }
+
+  .old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 13px;
+    float: right;
+    display: block;
+  }
+
+  .details {
+    font-size: 13px;
+    color: #444;
+    margin-top: 3px;
+  }
+
+  .most-popular {
+    position: absolute;
+    right: 10px;
+    top: -12px;
+    background-color: #ff007f;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .hidden-content {
+    display: none;
+    margin-top: 10px;
+    transition: opacity 0.3s ease;
+  }
+
+  .option.selected .hidden-content {
+    display: block;
+  }
+
+  .hidden-content select {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 3px;
+    font-size: 12px;
+  }
+
+  .dropdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .dropdown-row div {
+    flex: 1;
+  }
+
+  
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .bottom-row .free {
+    color: #ff007f;
+  }
+
+  .add-cart {
+    background-color: #ff007f;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  .add-cart:hover {
+    background-color: #e60073;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="heading"><span>YAY! It's BOGO</span></div>
+
+    <!-- Option 1 -->
+    <div class="option" data-option="1">
+      <input type="radio" name="unit">
+      <strong>1 Unit</strong> <span class="discount">10% Off</span>
+      <span class="price">$10.00 USD</span><br>
+      <span class="old-price">$24.00 USD</span>
+      <div class="details">Standard Price</div>
+
+      <div class="hidden-content">
+        <div class="dropdown-row">
+          <div>#1 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Pink</option></select>
+          </div>
+        </div>
+        <div class="dropdown-row">
+          <div>#2 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Pink</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="option selected" data-option="2">
+      <div class="most-popular">MOST POPULAR</div>
+      <input type="radio" name="unit" checked>
+      <strong>2 Unit</strong> <span class="discount">20% Off</span>
+      <span class="price">$18.00 USD</span><br>
+      <span class="old-price">$24.00 USD</span>
+
+      <div class="hidden-content">
+        <div class="dropdown-row">
+          <div>#1 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Blue</option></select>
+          </div>
+        </div>
+        <div class="dropdown-row">
+          <div>#2 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Blue</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option 3 -->
+    <div class="option" data-option="3">
+      <input type="radio" name="unit">
+      <strong>3 Unit</strong> <span class="discount">30% Off</span>
+      <span class="price">$24.00 USD</span><br>
+      <span class="old-price">$34.00 USD</span>
+
+      <div class="hidden-content">
+        <div class="dropdown-row">
+          <div>#1 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Pink</option></select>
+          </div>
+        </div>
+        <div class="dropdown-row">
+          <div>#2 Size:
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>Colour:
+            <select><option>Black</option><option>White</option><option>Pink</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <div class="bottom-row">
+      <span class="free">Free Delivery</span>
+      <span>Total : $18.00 USD</span>
+    </div>
+
+    <button class="add-cart">+ Add to Cart</button>
+    <div class="footer">@ Powered by Pumper</div>
+  </div>
+
+<script>
+  const options = document.querySelectorAll('.option');
+  options.forEach(option => {
+    option.addEventListener('mouseenter', () => {
+      options.forEach(opt => opt.classList.remove('selected'));
+      option.classList.add('selected');
+      const radio = option.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    });
+  });
+</script>
+</body>
+</html>
